@@ -6,8 +6,10 @@
 //Enable MVC and DIJ Services for this application
 builder.Services.AddControllersWithViews();
 builder.Services.AddTransient<LuckySpin.Services.TextTransform>();
-//TODO: Do Step 0) Here for both the Repository and Player classes as Singleton services
 
+// Step 0: Register Repository and Player as Singleton services
+builder.Services.AddSingleton<LuckySpin.Services.Repository>();
+builder.Services.AddSingleton<LuckySpin.Models.Player>();
 
 var app = builder.Build();
 
@@ -26,5 +28,3 @@ app.MapControllerRoute(
     });
 
 app.Run();
-
-

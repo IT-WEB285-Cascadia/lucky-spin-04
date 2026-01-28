@@ -1,11 +1,15 @@
 ﻿using System.ComponentModel.DataAnnotations;
 namespace LuckySpin.Models
 {
-    public class Player 
+    public class Player
     {
         //TODO: Annotate both Player properties as shown in the exercise Figure 1 and the resources section.
-        public string FirstName { get; set; } = "Player";
+        [Required]
+        [Display(Name = "First Name")]
+        public string FirstName { get; set; }
 
-        public int Luck { get; set; } = 7;
+        [Required]
+        [Display(Name = "Lucky Number")]
+        public int Luck { get; set; }
     }
 }
